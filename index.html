@@ -127,9 +127,9 @@
     camera-orbit="-38deg 62deg auto"
     camera-target="auto auto auto"
     ar
-    ar-modes="webxr scene-viewer quick-look"
+    ar-modes="webxr quick-look"
   >
-    <!-- Botón AR nativo discreto -->
+    <!-- Botón AR nativo solo para equipos compatibles (sin scene-viewer) -->
     <button
       slot="ar-button"
       class="fixed top-4 right-4 z-30 px-3.5 py-2 rounded-2xl bg-stone-900/85 hover:bg-stone-900 text-amber-50 font-semibold text-xs shadow-lg border border-white/15 flex items-center gap-1.5 transition cursor-pointer"
@@ -138,7 +138,7 @@
       <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
       </svg>
-      <span>Ver en AR</span>
+      <span>AR Real</span>
     </button>
   </model-viewer>
 
@@ -170,6 +170,11 @@
 
       <span id="dockDivider1" class="w-px h-4 bg-stone-300 mx-0.5 shrink-0"></span>
 
+      <!-- Opción para celulares no compatibles con ARCore: control con movimiento del teléfono -->
+      <button id="gyroBtn" type="button" class="px-2.5 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition cursor-pointer whitespace-nowrap shrink-0">
+        Giro VR: No
+      </button>
+
       <button id="themeBtn" type="button" class="px-2.5 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition cursor-pointer whitespace-nowrap shrink-0">
         Fondo Oscuro
       </button>
@@ -200,6 +205,7 @@
       const dockDivider1 = document.getElementById('dockDivider1');
       const loaderCard = document.getElementById('loaderCard');
 
+      const gyroBtn = document.getElementById('gyroBtn');
       const themeBtn = document.getElementById('themeBtn');
       const shadowsBtn = document.getElementById('shadowsBtn');
       const rotateBtn = document.getElementById('rotateBtn');
@@ -208,6 +214,8 @@
       let isDark = false;
       let shadowsEnabled = true;
       let autoRotateEnabled = false;
+      let gyroEnabled = false;
+      let yawBase = null;
       let activeView = 'general';
 
       // Bloquear el escalado dinámico de resolución
@@ -283,7 +291,6 @@
         if (canResolveRelative) {
           try {
             const resolvedUrl = new URL('./CasaZela2.glb', window.location.href).href;
-            // Comprobación previa para evitar quedarse esperando si el archivo no existe en la ruta
             const checkRes = await fetch(resolvedUrl, { method: 'HEAD' });
             if (checkRes.ok) {
               loaderOverlay.classList.remove('hidden');
@@ -291,7 +298,6 @@
               return;
             }
           } catch (err) {
-            // Si fetch es bloqueado en algún entorno, intentamos asignar src directamente
             loaderOverlay.classList.remove('hidden');
             mv.src = './CasaZela2.glb';
             return;
@@ -422,6 +428,42 @@
         }
       });
 
+      // Opción para celulares sin ARCore: mover cámara con el giro del teléfono
+      function onDeviceOrientation(event) {
+        if (event.alpha === null || event.beta === null) return;
+        if (yawBase === null) yawBase = event.alpha;
+        const deltaYaw = -(event.alpha - yawBase);
+        const pitch = Math.min(Math.max(event.beta, 15), 88);
+        const orbit = mv.getCameraOrbit();
+        const radius = orbit && orbit.radius ? `${orbit.radius.toFixed(2)}m` : 'auto';
+        mv.cameraOrbit = `${deltaYaw}deg ${pitch}deg ${radius}`;
+      }
+
+      gyroBtn.addEventListener('click', async () => {
+        if (
+          typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function'
+        ) {
+          try {
+            const permiso = await DeviceOrientationEvent.requestPermission();
+            if (permiso !== 'granted') return;
+          } catch (err) {
+            return;
+          }
+        }
+
+        gyroEnabled = !gyroEnabled;
+        yawBase = null;
+        gyroBtn.textContent = gyroEnabled ? 'Giro VR: Sí' : 'Giro VR: No';
+
+        if (gyroEnabled) {
+          window.addEventListener('deviceorientation', onDeviceOrientation);
+        } else {
+          window.removeEventListener('deviceorientation', onDeviceOrientation);
+        }
+        updateToolbarStyles();
+      });
+
       // Alternar sombras
       shadowsBtn.addEventListener('click', () => {
         shadowsEnabled = !shadowsEnabled;
@@ -455,6 +497,7 @@
           dockDivider1.className = 'w-px h-4 bg-slate-700 mx-0.5 shrink-0';
           loaderCard.className = 'w-full max-w-xs rounded-2xl p-5 shadow-xl border text-center bg-slate-900/85 border-slate-700/70 text-slate-100';
 
+          gyroBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${gyroEnabled ? 'bg-amber-500/20 text-amber-300 font-semibold' : 'hover:bg-white/10 text-slate-300'}`;
           themeBtn.className = 'px-2.5 py-1.5 rounded-full text-xs font-medium hover:bg-white/10 transition cursor-pointer whitespace-nowrap shrink-0';
           shadowsBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${shadowsEnabled ? 'bg-white/10 text-slate-100' : 'hover:bg-white/10 text-slate-400'}`;
           rotateBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${autoRotateEnabled ? 'bg-amber-500/20 text-amber-300 font-semibold' : 'hover:bg-white/10 text-slate-300'}`;
@@ -473,6 +516,7 @@
           dockDivider1.className = 'w-px h-4 bg-stone-300 mx-0.5 shrink-0';
           loaderCard.className = 'w-full max-w-xs rounded-2xl p-5 shadow-xl border text-center bg-white/85 border-stone-300/80 text-stone-800';
 
+          gyroBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${gyroEnabled ? 'bg-amber-600/15 text-amber-800 font-semibold' : 'hover:bg-black/5 text-stone-700'}`;
           themeBtn.className = 'px-2.5 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition cursor-pointer whitespace-nowrap shrink-0';
           shadowsBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${shadowsEnabled ? 'bg-black/5 text-stone-900' : 'hover:bg-black/5 text-stone-500'}`;
           rotateBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${autoRotateEnabled ? 'bg-amber-600/15 text-amber-800 font-semibold' : 'hover:bg-black/5 text-stone-700'}`;
