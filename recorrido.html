@@ -130,10 +130,11 @@
 
     .contenedor-video {
       width: 100%;
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       border-radius: 10px;
       background: #000;
+      transition: aspect-ratio 0.3s ease;
     }
 
     .contenedor-video iframe {
@@ -221,15 +222,17 @@
     </footer>
   </div>
 
-  <script>
+<script>
     const recorridos = {
       exterior: {
         id: 'r5oBYqvbO-E',
+        aspecto: '16 / 9',
         titulo: 'Vista Arquitectónica Exterior — Museo Casa de Zela',
         texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
       },
       interior: {
         id: '2yhw1zJa4tQ',
+        aspecto: '3 / 2',
         titulo: 'Vista Arquitectónica Interior — Museo Casa de Zela',
         texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
       }
@@ -238,8 +241,10 @@
     function seleccionarRecorrido(tipo, boton) {
       const datos = recorridos[tipo];
       const iframe = document.getElementById('visor-recorrido');
+      const contenedor = document.querySelector('.contenedor-video');
       
       iframe.src = `https://www.youtube.com/embed/${datos.id}?autoplay=1&rel=0`;
+      contenedor.style.aspectRatio = datos.aspecto;
       document.getElementById('titulo-escena').textContent = datos.titulo;
       document.getElementById('texto-escena').textContent = datos.texto;
 
