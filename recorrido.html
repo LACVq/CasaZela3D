@@ -191,16 +191,16 @@
     </header>
 
     <div class="controles">
-      <button id="btn-exterior" class="btn-tour activo" onclick="seleccionarRecorrido('exterior', this)">
+      <button type="button" id="btn-exterior" class="btn-tour activo" onclick="seleccionarRecorrido('exterior', this)">
         <span>🏛️</span> Recorrido Exterior
       </button>
-      <button id="btn-interior" class="btn-tour" onclick="seleccionarRecorrido('interior', this)">
+      <button type="button" id="btn-interior" class="btn-tour" onclick="seleccionarRecorrido('interior', this)">
         <span>🕯️</span> Recorrido Interior
       </button>
     </div>
 
     <div class="marco-museo">
-      <div class="contenedor-video">
+      <div id="caja-video" class="contenedor-video">
         <iframe id="visor-recorrido"
                 src="https://www.youtube.com/embed/r5oBYqvbO-E?rel=0"
                 referrerpolicy="strict-origin-when-cross-origin"
@@ -223,3 +223,39 @@
   </div>
 
   <script>
+    const recorridos = {
+      exterior: {
+        id: 'r5oBYqvbO-E',
+        aspecto: '16 / 9',
+        titulo: 'Vista Arquitectónica Exterior — Museo Casa de Zela',
+        texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
+      },
+      interior: {
+        id: '2yhw1zJa4tQ',
+        aspecto: '3 / 2',
+        titulo: 'Vista Arquitectónica Interior — Museo Casa de Zela',
+        texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
+      }
+    };
+
+    function seleccionarRecorrido(tipo, boton) {
+      const datos = recorridos[tipo];
+      if (!datos) return;
+
+      const iframe = document.getElementById('visor-recorrido');
+      const contenedor = document.getElementById('caja-video');
+
+      iframe.src = 'https://www.youtube.com/embed/' + datos.id + '?autoplay=1&rel=0';
+      contenedor.style.aspectRatio = datos.aspecto;
+      document.getElementById('titulo-escena').textContent = datos.titulo;
+      document.getElementById('texto-escena').textContent = datos.texto;
+
+      document.querySelectorAll('.btn-tour').forEach(function(b) {
+        b.classList.remove('activo');
+      });
+      boton.classList.add('activo');
+    }
+  </script>
+
+</body>
+</html>
