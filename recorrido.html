@@ -222,36 +222,4 @@
     </footer>
   </div>
 
-<script>
-    const recorridos = {
-      exterior: {
-        id: 'r5oBYqvbO-E',
-        aspecto: '16 / 9',
-        titulo: 'Vista Arquitectónica Exterior — Museo Casa de Zela',
-        texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
-      },
-      interior: {
-        id: '2yhw1zJa4tQ',
-        aspecto: '3 / 2',
-        titulo: 'Vista Arquitectónica Interior — Museo Casa de Zela',
-        texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
-      }
-    };
-
-    function seleccionarRecorrido(tipo, boton) {
-      const datos = recorridos[tipo];
-      const iframe = document.getElementById('visor-recorrido');
-      const contenedor = document.querySelector('.contenedor-video');
-      
-      iframe.src = `https://www.youtube.com/embed/${datos.id}?autoplay=1&rel=0`;
-      contenedor.style.aspectRatio = datos.aspecto;
-      document.getElementById('titulo-escena').textContent = datos.titulo;
-      document.getElementById('texto-escena').textContent = datos.texto;
-
-      document.querySelectorAll('.btn-tour').forEach(b => b.classList.remove('activo'));
-      boton.classList.add('activo');
-    }
-  </script>
-
-</body>
-</html>
+  <script>
