@@ -3,80 +3,260 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recorrido Virtual 3D | Casa Museo Francisco Antonio de Zela</title>
+  <title>Casa Museo Francisco Antonio de Zela | Recorridos y Exhibición 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #14110f;
-      --bg-card: #1e1916;
+      --bg-dark: #110e0c;
+      --bg-section: #171310;
+      --bg-card: #1f1a16;
       --gold: #c89d54;
-      --gold-hover: #dfb46b;
+      --gold-light: #e2bc78;
       --terracotta: #8c3b2b;
       --text-main: #f4efe6;
       --text-muted: #b5aa99;
-      --border-subtle: rgba(200, 157, 84, 0.25);
+      --border-subtle: rgba(200, 157, 84, 0.22);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at top center, #261e19 0%, #14110f 70%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 32px 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    .contenedor-principal {
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      max-width: 1000px;
+      z-index: 1000;
+      background: rgba(17, 14, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-contenido {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 24px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-      max-width: 720px;
+    .nav-marca {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.8px;
     }
 
-    .etiqueta-ubicacion {
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 125px 20px 70px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(200, 157, 84, 0.14) 0%, transparent 60%),
+        linear-gradient(180deg, #1a1411 0%, var(--bg-dark) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .etiqueta-patrimonio {
       display: inline-block;
-      font-size: 12px;
-      letter-spacing: 2.5px;
+      font-size: 11.5px;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--gold);
       border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
+      padding: 7px 18px;
       border-radius: 50px;
-      margin-bottom: 14px;
-      background: rgba(200, 157, 84, 0.08);
+      margin-bottom: 20px;
+      background: rgba(200, 157, 84, 0.07);
     }
 
-    h1 {
+    .hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-size: clamp(2rem, 4.8vw, 3.4rem);
       font-weight: 700;
-      color: var(--text-main);
+      line-height: 1.15;
+      max-width: 860px;
+      margin-bottom: 16px;
       letter-spacing: 0.5px;
-      margin-bottom: 10px;
     }
 
-    .subtitulo {
+    .hero p {
+      max-width: 660px;
+      color: var(--text-muted);
+      font-size: clamp(15px, 1.8vw, 17px);
+      margin-bottom: 30px;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primario {
+      background: linear-gradient(135deg, var(--gold), #a57933);
+      color: #110e0c;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(200, 157, 84, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primario:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(200, 157, 84, 0.38);
+    }
+
+    .btn-secundario {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14.5px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secundario:hover {
+      background: rgba(200, 157, 84, 0.1);
+      border-color: var(--gold);
+    }
+
+    section {
+      padding: 80px 20px;
+    }
+
+    .seccion-alterna {
+      background-color: var(--bg-section);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .contenedor {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .encabezado-seccion {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .numero-seccion {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .encabezado-seccion h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .encabezado-seccion p {
       color: var(--text-muted);
       font-size: 15px;
-      line-height: 1.5;
+    }
+
+    .marco-museo {
+      background: var(--bg-card);
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .contenedor-video {
+      width: 100%;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #0a0807;
+    }
+
+    .contenedor-video iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .ficha-info {
+      margin-top: 16px;
+      padding: 14px 8px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .ficha-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .ficha-info p {
+      font-size: 14px;
+      color: var(--text-muted);
     }
 
     .controles {
@@ -88,7 +268,8 @@
       padding: 8px;
       border-radius: 14px;
       border: 1px solid var(--border-subtle);
-      margin-bottom: 22px;
+      max-width: fit-content;
+      margin: 0 auto 26px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
@@ -119,130 +300,202 @@
       box-shadow: 0 4px 15px rgba(200, 157, 84, 0.3);
     }
 
-    .marco-museo {
+    .contenedor-visor-3d {
       width: 100%;
-      background: var(--bg-card);
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .contenedor-video {
-      width: 100%;
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
+      height: 560px;
       border-radius: 10px;
-      background: #000;
+      overflow: hidden;
+      background: #0a0807;
+      position: relative;
     }
 
-    .contenedor-video iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .contenedor-visor-3d iframe {
       width: 100%;
       height: 100%;
       border: 0;
     }
 
-    .ficha-info {
+    .barra-visor {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       margin-top: 16px;
-      padding: 12px 8px 4px;
+      padding: 14px 8px 4px;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .descripcion-escena {
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .descripcion-escena h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 16px;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .descripcion-escena p {
+    .btn-pantalla-completa {
+      text-decoration: none;
       font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pantalla-completa:hover {
+      background: var(--gold);
+      color: #110e0c;
     }
 
     footer {
-      margin-top: 28px;
-      font-size: 12.5px;
-      color: #7a7062;
+      background: #0c0a08;
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 20px;
       text-align: center;
+    }
+
+    .footer-titulo {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .footer-detalle {
+      font-size: 13px;
+      color: #8a7f70;
+      margin-bottom: 18px;
+    }
+
+    .footer-arriba {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-arriba:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links a {
+        font-size: 12.5px;
+      }
+      .contenedor-visor-3d {
+        height: 420px;
+      }
     }
   </style>
 </head>
-<body>
+<body id="inicio">
 
-  <div class="contenedor-principal">
-    <header>
-      <span class="etiqueta-ubicacion">Patrimonio Histórico • Tacna, Perú</span>
-      <h1>Casa Museo Francisco Antonio de Zela</h1>
-      <p class="subtitulo">Exploración arquitectónica digital en 3D y recorrido cinematográfico por el exterior e interior del monumento histórico.</p>
-    </header>
-
-    <div class="controles">
-      <button type="button" id="btn-exterior" class="btn-tour activo" onclick="seleccionarRecorrido('exterior', this)">
-        <span>🏛️</span> Recorrido Exterior
-      </button>
-      <button type="button" id="btn-interior" class="btn-tour" onclick="seleccionarRecorrido('interior', this)">
-        <span>🕯️</span> Recorrido Interior
-      </button>
+  <nav class="navbar">
+    <div class="nav-contenido">
+      <a href="index.html" class="nav-marca">CASA MUSEO ZELA</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#recorridos">Recorridos</a></li>
+        <li><a href="#modelo-3d">Modelo 3D</a></li>
+        <li><a href="visor3d.html">Visor 3D</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <div class="marco-museo">
-      <div class="contenedor-video">
-        <iframe id="visor-recorrido"
-                src="https://www.youtube.com/embed/r5oBYqvbO-E?rel=0"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-        </iframe>
+  <header class="hero">
+    <span class="etiqueta-patrimonio">Recorridos Arquitectónicos • Tacna, Perú</span>
+    <h1>Recorridos Virtuales Casa Zela</h1>
+    <p>Explora las vistas exteriores e interiores renderizadas y el modelo tridimensional interactivo de la Casa Museo Francisco Antonio de Zela.</p>
+    <div class="hero-acciones">
+      <a href="#recorridos" class="btn-primario">Ver Recorridos en Video</a>
+      <a href="index.html" class="btn-secundario">Volver a Página Completa</a>
+    </div>
+  </header>
+
+  <section id="recorridos" class="seccion-alterna">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="numero-seccion">01 • Recorridos Virtuales</span>
+        <h2>Vistas Arquitectónicas Exterior e Interior</h2>
+        <p>Selecciona el ambiente que deseas recorrer a partir de la reconstrucción digital del monumento.</p>
       </div>
 
-      <div class="ficha-info">
-        <div class="descripcion-escena">
+      <div class="controles">
+        <button type="button" id="btn-exterior" class="btn-tour activo" onclick="seleccionarRecorrido('exterior', this)">
+          <span>🏛️</span> Recorrido Exterior
+        </button>
+        <button type="button" id="btn-interior" class="btn-tour" onclick="seleccionarRecorrido('interior', this)">
+          <span>🕯️</span> Recorrido Interior
+        </button>
+      </div>
+
+      <div class="marco-museo">
+        <div class="contenedor-video">
+          <iframe id="visor-recorrido"
+                  src="https://www.youtube.com/embed/r5oBYqvbO-E?rel=0"
+                  title="Recorrido Arquitectónico Museo Casa de Zela"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="ficha-info">
           <h3 id="titulo-escena">Vista Arquitectónica Exterior — Museo Casa de Zela</h3>
-          <p id="texto-escena">Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).</p>
+          <p id="texto-escena">Recorrido visual del entorno exterior e interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <footer>
-      Modelo 3D en SketchUp (.skp) • Reconstrucción Arquitectónica Digital
-    </footer>
-  </div>
+  <section id="modelo-3d">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="numero-seccion">02 • Exploración Libre</span>
+        <h2>Modelo 3D Interactivo</h2>
+        <p>Rota, acerca y cambia entre las cámaras predefinidas para inspeccionar cada detalle volumétrico del inmueble.</p>
+      </div>
+
+      <div class="marco-museo">
+        <div class="contenedor-visor-3d">
+          <iframe src="visor3d.html" title="Visor 3D Casa Museo Zela" loading="lazy"></iframe>
+        </div>
+        <div class="barra-visor">
+          <div>
+            <h3 style="font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold); margin-bottom: 4px;">Reconstrucción Tridimensional (.skp / .glb)</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Usa el clic izquierdo o desliza con un dedo para orbitar libremente alrededor del museo.</p>
+          </div>
+          <a href="visor3d.html" target="_blank" rel="noopener noreferrer" class="btn-pantalla-completa">Abrir en pantalla completa ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-titulo">Casa Museo Francisco Antonio de Zela</p>
+    <p class="footer-detalle">Modelo 3D en SketchUp (.skp) • Reconstrucción Arquitectónica Digital • Tacna, Perú</p>
+    <a href="#inicio" class="footer-arriba">Volver arriba ↑</a>
+  </footer>
 
   <script>
     const recorridos = {
       exterior: {
         id: 'r5oBYqvbO-E',
         titulo: 'Vista Arquitectónica Exterior — Museo Casa de Zela',
-        texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
+        texto: 'Recorrido visual del entorno exterior e interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
       },
       interior: {
         id: 'eP_gR-m3EJQ',
         titulo: 'Vista Arquitectónica Interior — Museo Casa de Zela',
-        texto: 'Recorrido visual del entorno exterior y interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
+        texto: 'Recorrido visual del entorno exterior e interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
       }
     };
 
     function seleccionarRecorrido(tipo, boton) {
       const datos = recorridos[tipo];
       const iframe = document.getElementById('visor-recorrido');
-      
+
       iframe.src = `https://www.youtube.com/embed/${datos.id}?autoplay=1&rel=0`;
       document.getElementById('titulo-escena').textContent = datos.titulo;
       document.getElementById('texto-escena').textContent = datos.texto;
