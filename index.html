@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casa Museo Francisco Antonio de Zela | Recorridos Virtuales</title>
+  <title>Casa Museo Francisco Antonio de Zela | Exhibición Digital 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,6 +38,7 @@
       overflow-x: hidden;
     }
 
+    /* --- ENCABEZADO FIJO --- */
     .navbar {
       position: fixed;
       top: 0;
@@ -86,14 +87,15 @@
       color: var(--gold-light);
     }
 
+    /* --- PORTADA HERO --- */
     .hero {
-      min-height: 65vh;
+      min-height: 78vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 125px 20px 65px;
+      padding: 130px 20px 80px;
       background:
         radial-gradient(circle at 50% 25%, rgba(200, 157, 84, 0.14) 0%, transparent 60%),
         linear-gradient(180deg, #1a1411 0%, var(--bg-dark) 100%);
@@ -108,17 +110,17 @@
       border: 1px solid var(--border-subtle);
       padding: 7px 18px;
       border-radius: 50px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       background: rgba(200, 157, 84, 0.07);
     }
 
     .hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2rem, 4.8vw, 3.4rem);
+      font-size: clamp(2rem, 4.8vw, 3.6rem);
       font-weight: 700;
       line-height: 1.15;
       max-width: 860px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       letter-spacing: 0.5px;
     }
 
@@ -126,7 +128,7 @@
       max-width: 660px;
       color: var(--text-muted);
       font-size: clamp(15px, 1.8vw, 17px);
-      margin-bottom: 30px;
+      margin-bottom: 34px;
     }
 
     .hero-acciones {
@@ -170,6 +172,7 @@
       border-color: var(--gold);
     }
 
+    /* --- ESTRUCTURA GENERAL DE SECCIONES --- */
     section {
       padding: 80px 20px;
     }
@@ -211,6 +214,7 @@
       font-size: 15px;
     }
 
+    /* --- MARCO DE VIDEO --- */
     .marco-museo {
       background: var(--bg-card);
       padding: 16px;
@@ -256,47 +260,51 @@
       color: var(--text-muted);
     }
 
-    .controles {
+    /* --- SECCIÓN VISOR 3D --- */
+    .contenedor-visor-3d {
+      width: 100%;
+      height: 560px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a0807;
+      position: relative;
+    }
+
+    .contenedor-visor-3d iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .barra-visor {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      background: var(--bg-card);
-      padding: 8px;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      max-width: fit-content;
-      margin: 0 auto 26px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .btn-tour {
-      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
+      gap: 14px;
+      margin-top: 16px;
+      padding: 14px 8px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .btn-pantalla-completa {
+      text-decoration: none;
+      font-size: 13.5px;
       font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.25s ease;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
-    .btn-tour:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.04);
+    .btn-pantalla-completa:hover {
+      background: var(--gold);
+      color: #110e0c;
     }
 
-    .btn-tour.activo {
-      background: linear-gradient(135deg, var(--gold), #a97e38);
-      color: #14110f;
-      box-shadow: 0 4px 15px rgba(200, 157, 84, 0.3);
-    }
-
+    /* --- PIE DE PÁGINA --- */
     footer {
       background: #0c0a08;
       border-top: 1px solid var(--border-subtle);
@@ -337,100 +345,94 @@
       .nav-links a {
         font-size: 12.5px;
       }
+      .contenedor-visor-3d {
+        height: 420px;
+      }
     }
   </style>
 </head>
 <body id="inicio">
 
+  <!-- ENCABEZADO -->
   <nav class="navbar">
     <div class="nav-contenido">
-      <a href="index.html" class="nav-marca">CASA MUSEO ZELA</a>
+      <a href="#inicio" class="nav-marca">CASA MUSEO ZELA</a>
       <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="#recorridos">Recorridos</a></li>
-        <li><a href="visor3d.html">Visor 3D</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="recorridos.html">Recorridos</a></li>
+        <li><a href="#modelo-3d">Modelo 3D</a></li>
       </ul>
     </div>
   </nav>
 
+  <!-- PORTADA -->
   <header class="hero">
-    <span class="etiqueta-patrimonio">Recorridos Arquitectónicos • Tacna, Perú</span>
-    <h1>Recorridos Virtuales Casa Zela</h1>
-    <p>Explora las vistas exteriores e interiores renderizadas de la Casa Museo Francisco Antonio de Zela.</p>
+    <span class="etiqueta-patrimonio">Patrimonio Histórico • Tacna, Perú</span>
+    <h1>Casa Museo Francisco Antonio de Zela</h1>
+    <p>Reseña histórica, recorridos arquitectónicos en alta definición y exploración tridimensional interactiva del monumento donde se gestó el primer grito libertario del Perú.</p>
     <div class="hero-acciones">
-      <a href="#recorridos" class="btn-primario">Ver Recorridos en Video</a>
-      <a href="index.html" class="btn-secundario">Volver al Inicio</a>
+      <a href="#historia" class="btn-primario">Ver Historia del Museo</a>
+      <a href="#modelo-3d" class="btn-secundario">Explorar Modelo 3D</a>
     </div>
   </header>
 
-  <section id="recorridos" class="seccion-alterna">
+  <!-- SECCIÓN 1: HISTORIA -->
+  <section id="historia">
     <div class="contenedor">
       <div class="encabezado-seccion">
-        <span class="numero-seccion">01 • Recorridos Virtuales</span>
-        <h2>Vistas Arquitectónicas Exterior e Interior</h2>
-        <p>Selecciona el ambiente que deseas recorrer a partir de la reconstrucción digital del monumento.</p>
-      </div>
-
-      <div class="controles">
-        <button type="button" id="btn-exterior" class="btn-tour activo" onclick="seleccionarRecorrido('exterior', this)">
-          <span>🏛️</span> Recorrido Exterior
-        </button>
-        <button type="button" id="btn-interior" class="btn-tour" onclick="seleccionarRecorrido('interior', this)">
-          <span>🕯️</span> Recorrido Interior
-        </button>
+        <span class="numero-seccion">01 • Reseña Histórica</span>
+        <h2>Historia y Legado del Monumento</h2>
+        <p>Conoce el valor histórico de la casona colonial y los acontecimientos de junio de 1811 antes de recorrer sus espacios arquitectónicos.</p>
       </div>
 
       <div class="marco-museo">
         <div class="contenedor-video">
-          <iframe id="visor-recorrido"
-                  src="https://www.youtube.com/embed/r5oBYqvbO-E?rel=0"
-                  title="Recorrido Arquitectónico Museo Casa de Zela"
+          <iframe id="visor-historia"
+                  src="https://www.youtube.com/embed/_Bxptfr17r8?rel=0"
+                  title="Historia de la Casa Museo Francisco Antonio de Zela"
                   referrerpolicy="strict-origin-when-cross-origin"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen>
           </iframe>
         </div>
-
         <div class="ficha-info">
-          <h3 id="titulo-escena">Vista Arquitectónica Exterior — Museo Casa de Zela</h3>
-          <p id="texto-escena">Recorrido visual del entorno exterior e interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).</p>
+          <h3>Contexto Histórico — Casa de Francisco Antonio de Zela</h3>
+          <p>Documental introductorio sobre la arquitectura tradicional de Tacna, la vida del prócer y la conservación patrimonial del museo.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- SECCIÓN 2: VISOR MODELO 3D INTERACTIVO -->
+  <section id="modelo-3d" class="seccion-alterna">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="numero-seccion">02 • Exploración Libre</span>
+        <h2>Modelo 3D Interactivo</h2>
+        <p>Rota, acerca y cambia entre las cámaras predefinidas para inspeccionar cada detalle volumétrico del inmueble.</p>
+      </div>
+
+      <div class="marco-museo">
+        <div class="contenedor-visor-3d">
+          <iframe src="visor3d.html" title="Visor 3D Casa Museo Zela" loading="lazy"></iframe>
+        </div>
+        <div class="barra-visor">
+          <div>
+            <h3 style="font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold); margin-bottom: 4px;">Reconstrucción Tridimensional (.skp / .glb)</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Usa el clic izquierdo o desliza con un dedo para orbitar libremente alrededor del museo.</p>
+          </div>
+          <a href="visor3d.html" target="_blank" rel="noopener noreferrer" class="btn-pantalla-completa">Abrir en pantalla completa ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
   <footer>
     <p class="footer-titulo">Casa Museo Francisco Antonio de Zela</p>
     <p class="footer-detalle">Modelo 3D en SketchUp (.skp) • Reconstrucción Arquitectónica Digital • Tacna, Perú</p>
     <a href="#inicio" class="footer-arriba">Volver arriba ↑</a>
   </footer>
-
-  <script>
-    const recorridos = {
-      exterior: {
-        id: 'r5oBYqvbO-E',
-        titulo: 'Vista Arquitectónica Exterior — Museo Casa de Zela',
-        texto: 'Recorrido visual del entorno exterior e interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
-      },
-      interior: {
-        id: 'eP_gR-m3EJQ',
-        titulo: 'Vista Arquitectónica Interior — Museo Casa de Zela',
-        texto: 'Recorrido visual del entorno exterior e interior del Museo Casa de Zela, renderizado en alta definición a partir de su modelo SketchUp (.skp).'
-      }
-    };
-
-    function seleccionarRecorrido(tipo, boton) {
-      const datos = recorridos[tipo];
-      const iframe = document.getElementById('visor-recorrido');
-
-      iframe.src = `https://www.youtube.com/embed/${datos.id}?autoplay=1&rel=0`;
-      document.getElementById('titulo-escena').textContent = datos.titulo;
-      document.getElementById('texto-escena').textContent = datos.texto;
-
-      document.querySelectorAll('.btn-tour').forEach(b => b.classList.remove('activo'));
-      boton.classList.add('activo');
-    }
-  </script>
 
 </body>
 </html>
